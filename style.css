@@ -1,0 +1,1083 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: 
+        radial-gradient(circle at 80% 20%, rgba(127, 0, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(0, 242, 254, 0.1) 0%, transparent 50%),
+        #05020c;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: #fff;
+}
+
+#space-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ШИКАРНЫЙ НАВБАР */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(10, 5, 25, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #00F2FE;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-item {
+    color: #a5a1b8;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-item:hover {
+    color: #fff;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #00F2FE;
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after, .nav-item.active::after {
+    width: 100%;
+}
+
+.nav-item.active {
+    color: #00F2FE;
+}
+
+.btn-cabinet {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-cabinet:hover {
+    background: #fff;
+    color: #05020c;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+}
+
+/* КОНТЕНТНАЯ ЗОНА */
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding-top: 120px;
+    padding-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ШИРОКИЙ КОМПЬЮТЕРНЫЙ ДЕШБОРД */
+.main-dashboard {
+    display: flex;
+    background: rgba(20, 11, 41, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    width: 1100px;
+    height: auto;
+    min-height: 720px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+/* ЛЕВАЯ ИНФОРМАЦИОННАЯ СТОРОНА */
+.info-side {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge {
+    background: rgba(0, 242, 254, 0.08);
+    color: #00F2FE;
+    border: 1px solid rgba(0, 242, 254, 0.15);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.author-tag {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: right;
+}
+
+.tag-title {
+    display: block;
+    font-size: 9px;
+    color: #a5a1b8;
+    letter-spacing: 1px;
+}
+
+.tag-name {
+    display: block;
+    font-size: 15px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.sub-title {
+    color: #8c86a5;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.main-title span {
+    color: #7F00FF;
+}
+
+/* ПЛАШКА СТАТУСА */
+.status-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(10, 5, 25, 0.6);
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #7F00FF, #00F2FE);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    margin-right: 16px;
+}
+
+.status-text h3 {
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.status-text p {
+    color: #8c86a5;
+    font-size: 13px;
+}
+
+/* БОЛЬШАЯ БИРЮЗОВАЯ КНОПКА */
+.connect-btn-large {
+    width: 100%;
+    background: linear-gradient(90deg, #00F2FE, #4FACFE);
+    color: #05020C;
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+    transition: all 0.3s ease;
+}
+
+.connect-btn-large:hover {
+    box-shadow: 0 0 35px rgba(0, 242, 254, 0.6);
+    transform: translateY(-2px);
+}
+
+/* ПРАВАЯ СТОРОНА С ИЗОБРАЖЕНИЕМ */
+.image-side {
+    flex: 1.1;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.main-dashboard:hover .dashboard-img {
+    transform: scale(1.03);
+}
+
+/* Эффект легкого затемнения изображения слева для мягкого перехода */
+.img-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(20, 11, 41, 0.7) 0%, transparent 30%);
+    pointer-events: none;
+}
+
+/* Вставьте этот код в самый конец вашего существующего файла style.css */
+
+/* ЛОГИКА ОТОБРАЖЕНИЯ ВКЛАДОК */
+.main-dashboard, .ahk-dashboard {
+    display: none; /* По умолчанию скрываем все крупные блоки */
+}
+
+/* Классы, которые будет включать JS при клике */
+.main-dashboard.active-content {
+    display: flex;
+}
+
+.ahk-dashboard.active-content {
+    display: block;
+}
+
+/* СТИЛИЗАЦИЯ СЕКЦИИ AHK */
+.ahk-dashboard {
+    background: rgba(20, 11, 41, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    width: 1100px;
+    min-height: 600px;
+    padding: 40px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.section-title span {
+    color: #00F2FE;
+}
+
+.ahk-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Строка таблицы по вашей схеме */
+.ahk-row {
+    display: flex;
+    background: rgba(10, 5, 25, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.ahk-row:hover {
+    background: rgba(20, 11, 41, 0.7);
+    border-color: rgba(0, 242, 254, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Колонки и желтые разделители, как на вашем макете */
+.ahk-box-title, .ahk-box-desc, .ahk-box-price {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 1. Квадрат слева (Название) */
+.ahk-box-title {
+    flex: 1;
+    min-width: 220px;
+    background: rgba(255, 255, 255, 0.02);
+    border-right: 2px solid #FFEB3B; /* Желтая линия из скриншота */
+    text-align: center;
+}
+
+.ahk-box-title h3 {
+    color: #00F2FE;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.ahk-box-title span {
+    font-size: 12px;
+    color: #a5a1b8;
+    background: rgba(255,255,255,0.05);
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+/* 2. Описание по центру */
+.ahk-box-desc {
+    flex: 2;
+    border-right: 2px solid #FFEB3B; /* Желтая линия из скриншота */
+    text-align: left;
+}
+
+/* Настройка уникальных шрифтов и комфортных пастельных цветов для описаний */
+.ahk-box-desc p {
+    font-family: 'PT Serif', Georgia, serif; /* Подключение вашего шрифта */
+    font-size: 16px;                         /* Чуть больше по формату */
+    line-height: 1.6;                        /* Комфортный межстрочный интервал */
+}
+
+/* Цвет описания гос. структур — мягкий приглушенный сине-голубой */
+.ahk-row:nth-child(2) .ahk-box-desc p {
+    color: #a2c2e8; 
+}
+
+/* Цвет описания криминала — мягкий пастельный красно-оранжевый */
+.ahk-row:nth-child(3) .ahk-box-desc p {
+    color: #e3a89f; 
+}
+
+/* Цвет описания администрации — спокойный мятно-зеленый */
+.ahk-row:nth-child(4) .ahk-box-desc p {
+    color: #a3e2c9; 
+}
+
+/* 3. Цена в разных валютах справа */
+.ahk-box-price {
+    flex: 0.8;
+    min-width: 160px;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 242, 254, 0.01);
+}
+
+.price-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.price-item span {
+    color: #FFEB3B; /* Валюта подсвечена золотистым */
+    font-size: 14px;
+}
+
+/* Вставьте это в конец файла style.css */
+
+/* Скрытие вкладки поддержки по умолчанию */
+.support-dashboard {
+    display: none;
+}
+.support-dashboard.active-content {
+    display: block;
+    background: rgba(20, 11, 41, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    border-radius: 32px;
+    width: 1100px;
+    padding: 40px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+.support-box {
+    background: rgba(10, 5, 25, 0.5);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* БАННЕР ПРЕДУПРЕЖДЕНИЯ AHK */
+.ahk-alert {
+    width: 100%;
+    background: rgba(255, 235, 59, 0.04);
+    border: 1px solid rgba(255, 235, 59, 0.2);
+    padding: 15px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* Фиолетовая ссылка в предупреждении */
+.ahk-alert a {
+    color: #9d4edd; 
+    text-decoration: underline;
+    font-weight: 800;
+    transition: color 0.3s ease;
+}
+
+.ahk-alert a:hover {
+    color: #7F00FF;
+}
+
+/* Теги фракций (ППС, ДПС, ВЧ...) внутри левых квадратов */
+.sub-tags {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
+.sub-tags span {
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(0, 242, 254, 0.1);
+    color: #00F2FE;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 242, 254, 0.15);
+}
+
+/* Вставьте этот код в самый конец вашего файла style.css */
+
+/* Красный блок дисклеймера в поддержке */
+.support-disclaimer {
+    width: 100%;
+    background: rgba(244, 67, 54, 0.05);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #ff6b6b; /* Видный, не режущий глаза красный цвет */
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Контейнер для ссылок */
+.contact-links {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.contact-label {
+    font-weight: 700;
+    color: #a5a1b8;
+    width: 80px;
+}
+
+/* Оформление ссылок */
+.contact-url {
+    color: #00F2FE;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-bottom: 1px dashed rgba(0, 242, 254, 0.3);
+}
+
+.contact-url:hover {
+    color: #7F00FF;
+    border-bottom-color: #7F00FF;
+    padding-left: 5px; /* Легкий интерактивный сдвиг при наведении */
+}
+
+/* Вставьте этот код в самый конец вашего файла style.css */
+
+/* Контейнер для центрирования кнопки */
+.center-order-btn-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* Красная заметная кнопка открытия формы */
+.btn-open-order {
+    background: #ff4757;
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-open-order:hover {
+    background: #ff6b81;
+    box-shadow: 0 0 30px rgba(255, 71, 87, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Блок самой формы заказа */
+.order-form-container {
+    display: none; /* Скрыта по умолчанию, открывается по клику */
+    background: rgba(10, 5, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+/* Показываем форму при активации класса */
+.order-form-container.active-form {
+    display: block;
+}
+
+.form-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #00F2FE;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a5a1b8;
+    margin-bottom: 8px;
+}
+
+/* Стилизация инпутов, селектов и текстареа под темный стиль */
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: rgba(20, 11, 41, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: #00F2FE;
+}
+
+.form-group select option {
+    background: #140b29;
+    color: #fff;
+}
+
+/* Блок итоговой стоимости */
+.form-total-price {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+#dynamic-price {
+    color: #FFEB3B;
+}
+
+/* ЛАЙМОВАЯ КНОПКА КУПИТЬ */
+.btn-submit-lime {
+    width: 100%;
+    background: #32ff7e; /* Яркий лаймовый цвет */
+    color: #05020C;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(50, 255, 126, 0.3);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-submit-lime:hover {
+    background: #3ae374;
+    box-shadow: 0 0 30px rgba(50, 255, 126, 0.7);
+    transform: translateY(-2px);
+}
+
+/* ========================================================
+   КРИТИЧЕСКИЙ ФИКС: РАЗДЕЛЕНИЕ СЕКЦИЙ САЙТА И СКРЫТИЕ В КЛЮЧ
+   ======================================================== */
+
+/* 1. По умолчанию полностью выключаем отображение внутренних страниц */
+.ahk-dashboard, 
+.faq-dashboard, 
+.support-dashboard {
+    display: none !important; 
+}
+
+/* 2. Показываем только ту страницу, которую включил JavaScript */
+.main-dashboard.active-content {
+    display: flex !important;
+}
+
+.ahk-dashboard.active-content, 
+.faq-dashboard.active-content, 
+.support-dashboard.active-content {
+    display: block !important;
+}
+
+/* Изменяем поведение главного контейнера: контент должен ложиться друг под друга, а не в один ряд */
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding-top: 120px;
+    padding-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ========================================================
+   ОБНОВЛЕННЫЕ КОСМИЧЕСКИЕ СТИЛИ ДЛЯ РАЗДЕЛА FAQ
+   ======================================================== */
+
+/* Большой космический блок FAQ (как дешборд AHK) */
+.faq-dashboard {
+    background: rgba(20, 11, 41, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    width: 1100px;
+    min-height: 600px;
+    padding: 50px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    margin: 0 auto;
+}
+
+/* Выравнивание заголовка по центру */
+.faq-dashboard .section-title {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    text-align: center; /* Текст строго по центру */
+    letter-spacing: 0.5px;
+}
+
+.faq-dashboard .section-title span {
+    color: #00F2FE;
+}
+
+/* Контейнер для вопросов */
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto; /* Центрируем сам список вопросов внутри дашборда */
+}
+
+/* Строка одного вопроса */
+.faq-item {
+    background: rgba(10, 5, 25, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    background: rgba(20, 11, 41, 0.7);
+    border-color: rgba(0, 242, 254, 0.2);
+}
+
+/* Кнопка с вопросом */
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 22px 30px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    outline: none;
+}
+
+.faq-question:hover {
+    color: #00F2FE;
+}
+
+/* Плюс-минус маркер справа */
+.faq-icon {
+    font-size: 24px;
+    color: #a5a1b8;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* КРИТИЧЕСКИЙ ФИКС СКРЫТИЯ ОТВЕТА: Изначально ответы полностью спрятаны! */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+    padding: 0 30px;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+/* Стилизация текста ответа */
+.faq-answer p {
+    color: #d1cee7;
+    font-family: 'PT Serif', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-bottom: 25px; /* Отступ снизу появится только при раскрытии */
+}
+
+/* Стили для открытого состояния (добавляются через JS) */
+.faq-item.faq-open {
+    border-color: rgba(0, 242, 254, 0.3);
+    background: rgba(20, 11, 41, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.05);
+}
+
+.faq-item.faq-open .faq-icon {
+    transform: rotate(45deg); /* Плюс превращается в аккуратный крестик */
+    color: #00F2FE;
+}
+
+/* ========================================================
+   СТИЛИ ДЛЯ РАЗДЕЛА ПОДСКАЗОК
+   ======================================================== */
+
+/* Скрытие вкладки по умолчанию */
+.hints-dashboard {
+    display: none !important;
+}
+
+/* Отображение при клике */
+.hints-dashboard.active-content {
+    display: block !important;
+    background: rgba(20, 11, 41, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    width: 1100px;
+    min-height: 600px;
+    padding: 40px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    margin: 0 auto;
+}
+
+.hints-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hints-row {
+    display: flex;
+    background: rgba(10, 5, 25, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.hints-row:hover {
+    background: rgba(20, 11, 41, 0.7);
+    border-color: rgba(0, 242, 254, 0.2);
+    transform: translateY(-2px);
+}
+
+.hints-box-media, .hints-box-desc, .hints-box-price {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Настройка квадрата под фото слева */
+.hints-box-media {
+    flex: 1;
+    min-width: 220px;
+    background: rgba(255, 255, 255, 0.01);
+    border-right: 2px solid #FFEB3B; /* Желтый разделитель */
+    text-align: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.hints-img-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    background: rgba(20, 11, 41, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.hints-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hints-box-media h3 {
+    color: #00F2FE;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Описание по центру (PT Serif + Крупный формат) */
+.hints-box-desc {
+    flex: 2;
+    border-right: 2px solid #FFEB3B;
+    text-align: left;
+}
+
+.hints-box-desc p {
+    font-family: 'PT Serif', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Пастельные цвета для описаний подсказок */
+.hints-row:nth-child(1) .hints-box-desc p { color: #a2c2e8; } /* Сине-голубой госс */
+.hints-row:nth-child(2) .hints-box-desc p { color: #e3a89f; } /* Оранжево-красный крим */
+.hints-row:nth-child(3) .hints-box-desc p { color: #a3e2c9; } /* Мятный админ */
+
+/* Цены справа */
+.hints-box-price {
+    flex: 0.8;
+    min-width: 160px;
+    align-items: center;
+    gap: 5px;
+}
+
+.ahk-dashboard,
+.faq-dashboard,
+.support-dashboard,
+.hints-dashboard,
+.sites-dashboard {
+    display: none !important;
+}
+
+/* Показ страниц только при их активации через меню */
+.main-dashboard.active-content {
+    display: flex !important;
+}
+
+.ahk-dashboard.active-content,
+.faq-dashboard.active-content,
+.support-dashboard.active-content,
+.hints-dashboard.active-content,
+.sites-dashboard.active-content {
+    display: block !important;
+}
+
+/* ========================================================
+   СТИЛИ ДЛЯ РАЗДЕЛА САЙТОВ
+   ======================================================== */
+
+.sites-dashboard {
+    display: none !important;
+}
+
+.sites-dashboard.active-content {
+    display: block !important;
+    background: rgba(20, 11, 41, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    width: 1100px;
+    min-height: 600px;
+    padding: 40px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    margin: 0 auto;
+}
+
+/* Оформление карточки формы входа в ЛК */
+.auth-card-container {
+    display: none; /* КРИТИЧЕСКИЙ ФИКС: скрываем форму на других страницах */
+    background: rgba(20, 11, 41, 0.55);
+    border: 1px solid rgba(147, 51, 234, 0.2);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 24px;
+    width: 450px;
+    padding: 40px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    margin: 0 auto;
+    text-align: left;
+}
+
+.auth-form-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #fff;
+}
+
+.auth-form-title span {
+    color: #00F2FE;
+}
+
+/* ========================================================
+   ФИНАЛЬНЫЙ КРАШ-ТЕСТ ФИКС: РАЗДЕЛЕНИЕ ФОРМЫ И ПРОФИЛЯ ЛК
+   ======================================================== */
+
+/* 1. Полностью изолируем и прячем дешборд профиля, пока не осуществлен вход */
+#cabinet-profile-view {
+    display: none !important;
+}
+
+/* 2. Намертво прячем форму на всех страницах (кроме ЛК) */
+#cabinet-auth-form {
+    display: none;
+}
+
+/* 3. Когда активирован Личный кабинет — показываем ТОЛЬКО форму авторизации */
+.cabinet-dashboard.active-content #cabinet-auth-form {
+    display: block !important;
+}
+
+/* 4. Центрируем форму авторизации и ПОДНИМАЕМ её выше к экрану */
+.auth-card-container {
+    background: rgba(20, 11, 41, 0.65);
+    border: 1px solid rgba(147, 51, 234, 0.25);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 24px;
+    width: 450px;
+    padding: 35px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    margin: -30px auto 0 auto; /* Отрицательный отступ поднимает форму выше, ближе к меню */
+    text-align: left;
+    position: relative;
+    z-index: 5;
+}
+
+/* Уменьшаем отступы полей внутри формы, чтобы она стала компактнее и не уползала вниз */
+.auth-card-container .form-group {
+    margin-bottom: 14px;
+}
+
+.auth-card-container .form-group label {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.auth-card-container .form-group input,
+.auth-card-container .form-group select {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+/* ========================================================
+   ПРИНУДИТЕЛЬНЫЙ ПОДЪЕМ ФОРМЫ АВТОРИЗАЦИИ В САМЫЙ ВЕРХ
+   ======================================================== */
+
+/* Убираем гигантские верхние отступы контента, когда активен Личный кабинет */
+.content-wrapper:has(.cabinet-dashboard.active-content) {
+    padding-top: 50px !important; 
+    justify-content: flex-start !important;
+}
+
+/* Смещаем саму форму вплотную к верхнему меню */
+.cabinet-dashboard.active-content .auth-card-container {
+    margin-top: 0px !important;
+    margin-bottom: 20px !important;
+}

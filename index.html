@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRMP Helper by Ykovlev</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Отступы между кнопками на главной -->
+    <style>
+        .main-action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .main-action-buttons .connect-btn-large {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="space-canvas"></canvas>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="https://ydm-crmp.com" class="logo">YDM-CRMP<span>.com</span></a>
+
+            <nav class="nav-links">
+                <a href="#" id="menu-home" class="nav-item active" onclick="switchTab('home')">Главная</a>
+                <a href="#" id="menu-ahk" class="nav-item" onclick="switchTab('ahk')">AHK</a>
+                <a href="#" id="menu-hints" class="nav-item" onclick="switchTab('hints')">Подсказки</a>
+                <a href="#" id="menu-sites" class="nav-item" onclick="switchTab('sites')">Сайты</a>
+                <a href="#" id="menu-faq" class="nav-item" onclick="switchTab('faq')">FAQ</a>
+                <a href="#" id="menu-support" class="nav-item" onclick="switchTab('support')">Поддержка</a>
+            </nav>
+
+<div class="nav-actions">
+    <a href="#" id="menu-cabinet" class="btn-cabinet" onclick="switchTab('cabinet')">Личный кабинет</a>
+</div>
+
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div id="main-tab" class="main-dashboard active-content">
+            <div class="info-side">
+                <div class="meta-row">
+                    <div class="badge">Бомбезный проект YDM</div>
+
+                    <div class="author-tag">
+                        <span class="tag-title">АВТОР ПРОЕКТА</span>
+                        <span class="tag-name">YKOVLEV</span>
+                    </div>
+                </div>
+
+                <div class="titles-block">
+                    <div class="sub-title">ИНСТРУМЕНТ ДЛЯ CRMP</div>
+                    <h1 class="main-title">CRMP Helper <br><span>by YKOVLEV</span></h1>
+                </div>
+
+                <div class="status-bar">
+                    <div class="avatar-placeholder">YK</div>
+
+                    <div class="status-text">
+                        <h3>CRMP Helper Pro</h3>
+                        <p>Официальная версия для подписчиков</p>
+                    </div>
+                </div>
+
+                <div class="main-action-buttons">
+                    <button class="connect-btn-large" onclick="switchTab('ahk')">
+                        Открыть каталог AHK
+                    </button>
+
+                    <button class="connect-btn-large" onclick="switchTab('hints')">
+                        Открыть каталог подсказок
+                    </button>
+
+                    <button class="connect-btn-large" onclick="switchTab('faq')">
+                        Открыть FAQ
+                    </button>
+
+                    <button class="connect-btn-large" onclick="switchTab('support')">
+                        Открыть поддержку
+                    </button>
+                </div>
+            </div>
+
+            <div class="image-side">
+                <img src="ydm-team.png" alt="YDM Script Team" class="dashboard-img">
+                <div class="img-overlay"></div>
+            </div>
+        </div>
+
+        <div id="ahk-tab" class="ahk-dashboard">
+            <h2 class="section-title">Каталог <span>AHK Скриптов</span></h2>
+
+            <div class="ahk-alert">
+                ⚠️AHK сделанное на основе AHK ANSI 32 bit или AHK v2, в случаи проблем пишите в раздел
+                <a href="#" onclick="switchTab('support'); return false;">поддержка</a>⚠️
+            </div>
+
+            <div class="center-order-btn-box">
+                <button class="btn-open-order" onclick="toggleOrderForm()">Оформить индивидуальный заказ</button>
+            </div>
+
+            <div id="order-form-block" class="order-form-container">
+                <h3 class="form-title">Конструктор вашего AHK</h3>
+
+                <form id="ahk-purchase-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label>1. Какой тип AHK вы хотите купить?</label>
+
+                        <select id="ahk-type" required onchange="updateFormPrice()">
+                            <option value="" disabled selected>Выберите тип скрипта...</option>
+                            <option value="gov">Для государственных структур — 150 Игровых виртов</option>
+                            <option value="crim">Для криминальной структуры — 100 Игровых виртов</option>
+                            <option value="admin">Для администрации — 150 Игровых виртов</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>2. Для каких целей?</label>
+                        <input type="text" id="ahk-goals" placeholder="Например: Для быстрого задержания преступников" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>3. Что именно вы там хотите, распишите с горячими клавишами:</label>
+                        <textarea id="ahk-details" rows="4" placeholder="Например: На NumPad1 отыгрывались наручники..." required></textarea>
+                    </div>
+
+                    <div class="form-total-price">
+                        Итого к оплате: <span id="dynamic-price">0</span> Игровых виртов
+                    </div>
+
+                    <button type="submit" class="btn-submit-lime">Купить</button>
+                </form>
+            </div>
+
+            <div class="ahk-container" style="margin-top: 30px;">
+                <div class="ahk-row">
+                    <div class="ahk-box-title">
+                        <h3>Для государственных структур</h3>
+
+                        <div class="sub-tags">
+                            <span>ППС</span> <span>ДПС</span> <span>ВЧ</span><br>
+                            <span>ЕСС</span> <span>ФСИН</span> <span>ФСБ</span>
+                        </div>
+                    </div>
+
+                    <div class="ahk-box-desc">
+                        <p>AHK для государственных структур. Скрипты могут выдавать подсказки, если они не встроены in игру, на определенных клавишах, которые вы захотите.</p>
+                    </div>
+
+                    <div class="ahk-box-price">
+                        <div class="price-item">150 <span>Игровых виртов</span></div>
+                    </div>
+                </div>
+
+                <div class="ahk-row">
+                    <div class="ahk-box-title">
+                        <h3>Для криминальных структур</h3>
+                        <div class="sub-tags"><span>ОПГ / Мафии</span></div>
+                    </div>
+
+                    <div class="ahk-box-desc">
+                        <p>AHK для криминала, для выполнения разных задач.</p>
+                    </div>
+
+                    <div class="ahk-box-price">
+                        <div class="price-item">100 <span>Игровых виртов</span></div>
+                    </div>
+                </div>
+
+                <div class="ahk-row">
+                    <div class="ahk-box-title">
+                        <h3>Для администрации</h3>
+                        <div class="sub-tags"><span>Admin Tools</span></div>
+                    </div>
+
+                    <div class="ahk-box-desc">
+                        <p>AHK для администрации, с автоматическим вводом команд, чтения чата и прочих моментов.</p>
+                    </div>
+
+                    <div class="ahk-box-price">
+                        <div class="price-item">150 <span>Игровых виртов</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hints-tab" class="hints-dashboard">
+            <h2 class="section-title">Каталог <span>Подсказок</span></h2>
+
+            <div class="hints-container">
+                <div class="hints-row">
+                    <div class="hints-box-media">
+                        <div class="hints-img-wrapper">
+                            <img src="hint-gov.png" alt="Госс подсказки" onerror="this.style.display='none'">
+                        </div>
+
+                        <h3>Для госс</h3>
+                    </div>
+
+                    <div class="hints-box-desc">
+                        <p>Подсказки для государственных структур, для знания законки или прочих внутриигровых текстов.</p>
+                    </div>
+
+                    <div class="hints-box-price">
+                        <div class="price-item">100 <span>Игровых виртов</span></div>
+                    </div>
+                </div>
+
+                <div class="hints-row">
+                    <div class="hints-box-media">
+                        <div class="hints-img-wrapper">
+                            <img src="hint-crim.png" alt="Криминал подсказки" onerror="this.style.display='none'">
+                        </div>
+
+                        <h3>Для криминала</h3>
+                    </div>
+
+                    <div class="hints-box-desc">
+                        <p>Подсказки для криминальных структур, для знания воровского устава или прочих норм.</p>
+                    </div>
+
+                    <div class="hints-box-price">
+                        <div class="price-item">100 <span>Игровых виртов</span></div>
+                    </div>
+                </div>
+
+                <div class="hints-row">
+                    <div class="hints-box-media">
+                        <div class="hints-img-wrapper">
+                            <img src="hint-admin.png" alt="Админ подсказки" onerror="this.style.display='none'">
+                        </div>
+
+                        <h3>Для админов</h3>
+                    </div>
+
+                    <div class="hints-box-desc">
+                        <p>Подсказки для администрации, для знания команд, времени наказаний, и нарушения.</p>
+                    </div>
+
+                    <div class="hints-box-price">
+                        <div class="price-item">150 <span>Игровых виртов</span></div>
+                    </div>
+                </div>
+        </div>
+     </div>
+
+<div id="sites-tab" class="sites-dashboard">
+    <h2 class="section-title">Каталог <span>Сайтов</span></h2>
+
+    <div class="hints-container">
+
+        <div class="hints-row">
+            <div class="hints-box-media">
+                <div class="hints-img-wrapper">
+                    <img src="site-gov.png" alt="Сайты для госструктур" onerror="this.style.display='none'">
+                </div>
+
+                <h3>Для государственных структур</h3>
+            </div>
+
+            <div class="hints-box-desc">
+                <p>Создание сайтов для государственных структур. Возможны личные кабинеты, пароли, базы данных, подсказки, инструкции и другие игровые функции.</p>
+            </div>
+
+            <div class="hints-box-price">
+                <div class="price-item">200 <span>Игровых вирт</span></div>
+            </div>
+        </div>
+
+        <div class="hints-row">
+            <div class="hints-box-media">
+                <div class="hints-img-wrapper">
+                    <img src="site-crim.png" alt="Сайты для криминала" onerror="this.style.display='none'">
+                </div>
+
+                <h3>Для криминальных структур</h3>
+            </div>
+
+            <div class="hints-box-desc">
+                <p>Сайты для ОПГ и мафий. Закрытые разделы, хранение информации, правила, составы, внутренние инструкции и другое.</p>
+            </div>
+
+            <div class="hints-box-price">
+                <div class="price-item">100 <span>Игровых вирт</span></div>
+            </div>
+        </div>
+
+        <div class="hints-row">
+            <div class="hints-box-media">
+                <div class="hints-img-wrapper">
+                    <img src="site-admin.png" alt="Сайты для администрации" onerror="this.style.display='none'">
+                </div>
+
+                <h3>Для администрации</h3>
+            </div>
+
+            <div class="hints-box-desc">
+                <p>Сайты для администрации сервера с удобной навигацией, разделами, инструкциями, правилами и другими необходимыми инструментами.</p>
+            </div>
+
+            <div class="hints-box-price">
+                <div class="price-item">200 <span>Игровых вирт</span></div>
+            </div>
+        </div>
+
+        <div class="hints-row">
+            <div class="hints-box-media">
+                <div class="hints-img-wrapper">
+                    <img src="site-personal.png" alt="Личные сайты" onerror="this.style.display='none'">
+                </div>
+
+                <h3>Для себя</h3>
+            </div>
+
+            <div class="hints-box-desc">
+                <p>Личные сайты под любые игровые цели: справочники, базы данных, личные заметки, инструкции, панели управления и многое другое.</p>
+            </div>
+
+            <div class="hints-box-price">
+                <div class="price-item">150 <span>Игровых вирт</span></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+        ...
+    </div>
+
+    <div id="faq-tab" class="faq-dashboard">
+            <h2 class="section-title">Часто задаваемые <span>вопросы</span></h2>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        1. Может ли АХК не открывая чат писать текст?
+                        <span class="faq-icon">+</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p>Ответ: Да, может. Все зависит от желания клиента.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        2. Может ли АХК выводить картинку по клавише, если да то как работает?
+                        <span class="faq-icon">+</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p>Ответ: Да, может. Работает на основе того, что AHK ищет путь к файлам картинки, после чего на определенную клавишу выводит её на экран.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        3. Можно ли делать подсказки на любые темы?
+                        <span class="faq-icon">+</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p>Ответ: Да, подсказки можно сделать на любые темы.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        4. Можно ли делать подсказки для жизни?
+                        <span class="faq-icon">+</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p>Ответ: Да, но это обговаривается с поддержкой.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        5. Можно ли делать сайты под паролями?
+                        <span class="faq-icon">+</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p>Ответ: Да, сайты можно делать под паролями или под паролями отдельных разделов.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        6. Сколько стоит купить весь сайт?
+                        <span class="faq-icon">+</span>
+                    </button>
+
+                    <div class="faq-answer">
+                        <p>Ответ: Сумма от 5.000 до 8.000 грн. либо от 115 до 180 долларов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="support-tab" class="support-dashboard">
+            <h2 class="section-title">Техническая <span>Поддержка</span></h2>
+
+            <div class="support-disclaimer">
+                ⚠️Не является формой сбора, хранения или обработки персональных данных. Указанные сведения касаются только внутриигрового пространства, никак не связаны с реальной жизнью и не имеют юридической силы. Оставляя любые сообщения в этой теме или разделе, Вы подтверждаете, что размещаете их в публичном пространстве добровольно и информировано.⚠️
+            </div>
+
+            <div class="support-box">
+                <h3>Связаться с создателем проекта</h3>
+
+                <div class="contact-links">
+                    <div class="contact-item">
+                        <span class="contact-label">GitHub:</span>
+                        <a href="https://github.com" target="_blank" class="contact-url">YKDY981</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-label">VK:</span>
+                        <a href="https://vk.com" target="_blank" class="contact-url">@flazikyt</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ВКЛАДКА 5: ЛИЧНЫЙ КАБИНЕТ -->
+        <div id="cabinet-tab" class="cabinet-dashboard">
+            
+            <!-- 1. ОКНО ВХОДА -->
+            <div id="cabinet-auth-form" class="auth-card-container">
+                <h3 class="auth-form-title">Авторизация <span>YDM Cloud</span></h3>
+                <form id="user-register-form">
+                    
+                    <div class="form-group">
+                        <label>Введите ваш игровой никнейм (Имя_Фамилия):</label>
+                        <input type="text" id="auth-username" placeholder="Например: Denis_Ykovlev" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Выберите ваш сервер CRMP:</label>
+                        <select id="auth-server" required>
+                            <option value="" disabled selected>Выберите сервер...</option>
+                            <option value="01">Amazing Online | Сервер 01</option>
+                            <option value="02">Amazing Online | Сервер 02</option>
+                            <option value="radmir">Radmir RolePlay</option>
+                            <option value="crmp-rp">CRMP RolePlay</option>
+                            <option value="other">Другой проект</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Придумайте пароль от личного кабинета:</label>
+                        <input type="password" id="auth-password" placeholder="Минимум 6 символов" minlength="6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Укажите ваши контакты для связи (VK или Telegram):</label>
+                        <input type="text" id="auth-contacts" placeholder="Например: t.me/flazikyt" required>
+                    </div>
+
+                    <!-- Прямой вызов функции по клику (onclick) вместо onsubmit формы -->
+                    <button type="button" class="btn-submit-lime" style="margin-top: 10px;" onclick="handleCabinetLogin()">Войти в кабинет</button>
+                </form>
+            </div>
+
+            <!-- 2. ДЕШБОРД ПРОФИЛЯ -->
+            <div id="cabinet-profile-view" class="cabinet-layout" style="display: none;">
+                
+                <aside class="profile-sidebar">
+                    <div class="avatar-upload-container">
+                        <div class="avatar-preview" id="avatar-display" onclick="triggerAvatarUpload()">
+                            <span class="plus-icon">+</span>
+                        </div>
+                        <input type="file" id="avatar-file-input" accept="image/*" onchange="previewUserAvatar(this)" style="display: none;">
+                    </div>
+
+                    <h2 class="profile-name" id="user-profile-title">Denis Ykovlev</h2>
+                    <div class="status-indicator offline"><span class="dot"></span> Не в сети</div>
+
+                    <div class="account-number-box">
+                        <span class="acc-label">Номер аккаунта</span>
+                        <span class="acc-value">#2743</span>
+                    </div>
+
+                    <nav class="cabinet-menu">
+                        <button class="cab-menu-item active" onclick="switchCabinetSubTab('stats', this)">Общая статистика</button>
+                        <button class="cab-menu-item" onclick="switchCabinetSubTab('history', this)">История покупок</button>
+                        <button class="cab-menu-item" onclick="switchCabinetSubTab('orders', this)">Активные заказы</button>
+                        <button class="cab-menu-item" onclick="switchCabinetSubTab('settings', this)">Настройки аккаунта</button>
+                        <button class="cab-menu-item logout-btn" onclick="handleCabinetLogout()">Выйти из аккаунта</button>
+                    </nav>
+                </aside>
+
+                <section class="cabinet-content-side">
+                    <div id="cab-sub-stats" class="cab-sub-content active-sub-content">
+                        <div class="sub-header">
+                            <span class="sub-title-text">ОБЩАЯ СТАТИСТИКА</span>
+                            <span class="status-indicator offline"><span class="dot"></span> Не в сети</span>
+                        </div>
+                        <div class="stats-table">
+                            <div class="stats-row-item">
+                                <div class="stats-left"><span class="star-icon">★</span> VIP</div>
+                                <div class="stats-right status-yes">Да</div>
+                            </div>
+                            <div class="stats-row-item">
+                                <div class="stats-left"><span class="star-icon">★</span> BLACK VIP</div>
+                                <div class="stats-right status-no">Нет</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cab-sub-history" class="cab-sub-content">
+                        <div class="sub-header"><span class="sub-title-text">ИСТОРИЯ ПОКУПОК</span></div>
+                        <p class="empty-tab-text">У вас пока нет совершенных покупок.</p>
+                    </div>
+
+                    <div id="cab-sub-orders" class="cab-sub-content">
+                        <div class="sub-header"><span class="sub-title-text">АКТИВНЫЕ ЗАКАЗЫ</span></div>
+                        <p class="empty-tab-text">Активные заказы на разработку отсутствуют.</p>
+                    </div>
+
+                    <div id="cab-sub-settings" class="cab-sub-content">
+                        <div class="sub-header"><span class="sub-title-text">НАСТРОЙКИ АККАУНТА</span></div>
+                        <p class="empty-tab-text">Раздел настроек безопасности находится в разработке.</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    </main>
+    
